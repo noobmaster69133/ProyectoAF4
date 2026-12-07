@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti 🌻</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="experiencia">
+    <div class="grid"></div>
+    <div id="particles"></div>
+
+    <section class="pantalla pantalla-video activa" id="pantallaVideo" aria-label="Video de bienvenida">
+      <video id="video" class="video" src="assets/video.mp4" autoplay muted playsinline>
+        Tu navegador no puede reproducir este video.
+      </video>
+      <h1 id="tituloVideo" class="titulo-video">Gracias por estos 4 meses tan bonitos amor mío</h1>
+      <p id="avisoVideo" class="aviso-video" role="status" hidden>No se pudo reproducir el video. Comprueba que assets/video.mp4 sea un MP4 compatible.</p>
+      <button class="boton boton-sobre-video" id="botonCarta" type="button" hidden>Has clic hehe</button>
+    </section>
+
+    <section class="pantalla pantalla-carta" id="pantallaCarta" aria-label="Carta">
+      <div class="carta-contenido">
+        <img id="imagenCarta" class="imagen-carta" src="assets/carta.png" alt="Una carta para ti" hidden>
+        <p id="avisoCarta" class="aviso-carta" role="status">Agrega la imagen de tu carta en <strong>assets/carta.png</strong>.</p>
+      </div>
+      <button class="boton" id="botonGirasol" type="button">clic aqui mi amor :D</button>
+    </section>
+
+    <section class="pantalla pantalla-flor" id="pantallaFlor" aria-label="Girasol interactivo">
+      <h1 class="titulo" id="titulo">Toca cada pétalo 🌻</h1>
+      <p class="contador" id="contador"><span id="abiertos">0</span> / <span id="total">0</span></p>
+
+      <svg id="flor" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <radialGradient id="gradCentro" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#75401f"/>
+            <stop offset="100%" stop-color="#4a2616"/>
+          </radialGradient>
+        </defs>
+
+        <!-- tierra -->
+        <path class="tierra" d="M50 600 C 85 566, 150 556, 200 556 C 250 556, 315 566, 350 600 Z"/>
+        <g id="puntosTierra"></g>
+
+        <!-- pétalos ya caídos -->
+        <g id="suelo"></g>
+
+        <!-- planta (origen en el suelo) -->
+        <g transform="translate(200,560)">
+          <g id="balanceo">
+            <animateTransform attributeName="transform" type="rotate"
+              values="-1.2 0 0; 1.2 0 0; -1.2 0 0" keyTimes="0;.5;1"
+              calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1"
+              dur="6s" repeatCount="indefinite"/>
+            <path id="tallo" class="tallo-linea"/>
+            <g id="hojas"></g>
+            <g id="brote"></g>
+            <g id="cabeza"></g>
+          </g>
+        </g>
+
+        <!-- pétalos cayendo -->
+        <g id="caidos"></g>
+      </svg>
+
+      <!-- regadera -->
+      <div id="regadera" class="oculto idle">
+        <svg class="can" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+          <g fill="rgba(90,215,255,.12)" stroke="#5ad7ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M22 28 H62 L65 66 Q65 70 61 70 H26 Q22 70 22 66 Z"/>
+            <path d="M23 58 L7 32 L13 28 L27 48 Z"/>
+            <path d="M3 29 L16 22 L17 33 L5 35 Z"/>
+            <path d="M62 34 C 82 30, 84 58, 63 60" fill="none"/>
+            <path d="M30 28 C30 14, 54 14, 54 28" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div id="mensaje" class="mensaje"></div>
+    </section>
+  </main>
+
+  <script src="src.js"></script>
+</body>
+</html>
